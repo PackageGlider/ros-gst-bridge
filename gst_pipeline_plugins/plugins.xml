@@ -33,6 +33,14 @@
     </description>
   </class>
 
+  <class type="gst_pipeline_plugins::fps_observer" base_class_type="gst_pipeline::plugin_base">
+    <description>
+      Observes buffers on a configurable element pad without copying image data.
+      Publishes their arrival rate as std_msgs/Float32 on a steady-clock timer,
+      including zero when no buffers arrive.
+    </description>
+  </class>
+
   <class type="gst_pipeline_plugins::multifilesink_observer" base_class_type="gst_pipeline::plugin_base">
     <description>
       A class publishes the gstreamer multifilesink messages if
@@ -62,4 +70,3 @@
   </class>
 
 </library>
-

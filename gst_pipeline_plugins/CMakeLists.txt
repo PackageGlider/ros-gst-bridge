@@ -65,6 +65,7 @@ add_library(${PROJECT_NAME} SHARED
   src/multifilesink_observer.cpp
   src/framegate.cpp
   src/buffer_observer.cpp
+  src/fps_observer.cpp
   src/clock_observer.cpp
   src/metadata_hook.cpp
     src/meta/gstmark.c
