@@ -38,8 +38,7 @@ void framegate::initialise(
   if (startup_passing) {
     gate_mode_ = gst_msgs::msg::FrameGate::PASS_ALL;
   } else {
-    //gate_mode_ = gst_msgs::msg::FrameGate::DROP_ALL;
-    gate_mode_ = gst_msgs::msg::FrameGate::PASS_ONE;	// dirty hack to get through preroll
+    gate_mode_ = gst_msgs::msg::FrameGate::DROP_ALL;
   }
 
   rclcpp::QoS qos = rclcpp::SensorDataQoS();
