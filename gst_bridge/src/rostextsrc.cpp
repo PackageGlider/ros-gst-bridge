@@ -250,7 +250,6 @@ static GstFlowReturn rostextsrc_create(
   Rostextsrc * src = GST_ROSTEXTSRC(base_src);
 
   GstMapInfo info;
-  GstClockTimeDiff base_time;
   size_t length;
   GstFlowReturn ret = GST_FLOW_OK;
   GstBuffer * res_buf;
@@ -295,11 +294,9 @@ static GstFlowReturn rostextsrc_create(
   memcpy(info.data, msg->data.data(), length);
   gst_buffer_unmap(*buf, &info);
 
-  base_time = gst_element_get_base_time(GST_ELEMENT(src));
   // String message does not have a header, use node->now() TODO call now() in the cb and save in the queue
-  // GST_BUFFER_PTS (*buf) = rclcpp::Time(msg->header.stamp).nanoseconds() - ros_base_src->ros_clock_offset - base_time;
-  GST_BUFFER_PTS(*buf) = ros_base_src->node_if->clock->get_clock()->now().nanoseconds() -
-                         ros_base_src->ros_clock_offset - base_time;
+  GST_BUFFER_PTS(*buf) =
+    rosbasesrc_stamp_to_pts(ros_base_src, ros_base_src->node_if->clock->get_clock()->now());
 
   // TODO explore configurable message types
   //GST_BUFFER_DURATION (*buf) = GST_CLOCK_TIME_NONE;

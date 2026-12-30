@@ -27,6 +27,11 @@ GstClockTimeDiff sample_clock_offset(GstClock * gst_clock, rclcpp::Time stream_s
   return r_time - g_time;                               //instantaneous offset between ros and gst
 }
 
+bool follows_system_clock(rclcpp::Clock & clock, rcl_time_point_value_t stream_start_prop)
+{
+  return !GST_CLOCK_TIME_IS_VALID(stream_start_prop) && !clock.ros_time_is_active();
+}
+
 // convert between ROS and GST types, only fully transparent mappings
 GstVideoFormat getGstVideoFormat(const std::string & encoding)
 {

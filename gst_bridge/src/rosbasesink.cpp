@@ -288,6 +288,12 @@ static GstFlowReturn rosbasesink_render(GstBaseSink * base_sink, GstBuffer * buf
 
   GST_DEBUG_OBJECT(sink, "render");
 
+  auto clock = sink->node_if->clock->get_clock();
+  if (gst_bridge::follows_system_clock(*clock, sink->stream_start_prop)) {
+    sink->ros_clock_offset =
+      gst_bridge::sample_clock_offset(GST_ELEMENT_CLOCK(sink), clock->now());
+  }
+
   // XXX look at the base sink clock synchronising features
   base_time = gst_element_get_base_time(GST_ELEMENT(sink));
   msg_time = rclcpp::Time(
