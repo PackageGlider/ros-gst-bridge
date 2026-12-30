@@ -86,6 +86,9 @@ struct _RosBaseSrcClass
 
 GType rosbasesrc_get_type(void);
 
+// buffer timestamp (running time) of a ROS stamp
+GstClockTime rosbasesrc_stamp_to_pts(RosBaseSrc * src, const rclcpp::Time & stamp);
+
 G_END_DECLS
 
 #endif

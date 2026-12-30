@@ -288,10 +288,10 @@ static GstFlowReturn rosbasesink_render(GstBaseSink * base_sink, GstBuffer * buf
 
   GST_DEBUG_OBJECT(sink, "render");
 
-  // The system clock can be corrected while the stream runs, so the offset is measured for every buffer
-  if (!GST_CLOCK_TIME_IS_VALID(sink->stream_start_prop)) {
-    sink->ros_clock_offset = gst_bridge::sample_clock_offset(
-      GST_ELEMENT_CLOCK(sink), sink->node_if->clock->get_clock()->now());
+  auto clock = sink->node_if->clock->get_clock();
+  if (gst_bridge::follows_system_clock(*clock, sink->stream_start_prop)) {
+    sink->ros_clock_offset =
+      gst_bridge::sample_clock_offset(GST_ELEMENT_CLOCK(sink), clock->now());
   }
 
   // XXX look at the base sink clock synchronising features

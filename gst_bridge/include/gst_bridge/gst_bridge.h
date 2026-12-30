@@ -109,6 +109,9 @@ std::shared_ptr<gst_bridge::node_interface_collection> collect_all_node_interfac
 //raw sampling of the clocks seems to be stable within about 10uS
 GstClockTimeDiff sample_clock_offset(GstClock * gst_clock, rclcpp::Time stream_start);
 
+// true if ROS time is the system clock, which can be corrected while the stream runs
+bool follows_system_clock(rclcpp::Clock & clock, rcl_time_point_value_t stream_start_prop);
+
 // convert between ROS and GST types
 GstVideoFormat getGstVideoFormat(const std::string & encoding);
 GstAudioFormat getGstAudioFormat(const std::string & encoding);

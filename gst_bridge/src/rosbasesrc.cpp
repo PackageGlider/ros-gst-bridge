@@ -256,6 +256,21 @@ static gboolean rosbasesrc_open(RosBaseSrc * src)
   return result;
 }
 
+GstClockTime rosbasesrc_stamp_to_pts(RosBaseSrc * src, const rclcpp::Time & stamp)
+{
+  const GstClockTimeDiff base_time = gst_element_get_base_time(GST_ELEMENT(src));
+  auto clock = src->node_if->clock->get_clock();
+
+  if (!gst_bridge::follows_system_clock(*clock, src->stream_start_prop)) {
+    return stamp.nanoseconds() - src->ros_clock_offset - base_time;
+  }
+
+  const GstClockTimeDiff ros_now = clock->now().nanoseconds();
+  const GstClockTimeDiff running_now = gst_clock_get_time(GST_ELEMENT_CLOCK(src)) - base_time;
+  // a message stamped before a clock correction must not block a synchronised sink
+  return CLAMP(running_now - (ros_now - stamp.nanoseconds()), 0, running_now);
+}
+
 static gboolean rosbasesrc_notify_thread (RosBaseSrc * src)
 {
   RosBaseSrcClass *src_class = GST_ROS_BASE_SRC_GET_CLASS (src);

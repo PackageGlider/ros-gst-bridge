@@ -476,7 +476,6 @@ static GstFlowReturn rosimagesrc_create(
   Rosimagesrc * src = GST_ROSIMAGESRC(base_src);
 
   GstMapInfo info;
-  GstClockTimeDiff base_time;
   size_t length;
   GstFlowReturn ret = GST_FLOW_OK;
   GstBuffer * res_buf;
@@ -525,9 +524,7 @@ static GstFlowReturn rosimagesrc_create(
   memcpy(info.data, msg->data.data(), length);
   gst_buffer_unmap(*buf, &info);
 
-  base_time = gst_element_get_base_time(GST_ELEMENT(src));
-  GST_BUFFER_PTS(*buf) =
-    rclcpp::Time(msg->header.stamp).nanoseconds() - ros_base_src->ros_clock_offset - base_time;
+  GST_BUFFER_PTS(*buf) = rosbasesrc_stamp_to_pts(ros_base_src, msg->header.stamp);
 
   return ret;
 }
